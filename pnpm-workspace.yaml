@@ -1,0 +1,5 @@
+allowBuilds:
+  esbuild: false
+  nuxt-skew-protection: false
+  skills: false
+  unrs-resolver: false

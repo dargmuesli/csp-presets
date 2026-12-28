@@ -1,0 +1,31 @@
+import { defineConfig } from '@playwright/test'
+
+const command = 'node playground/.output/server/index.mjs'
+const port = 3456
+const portWithoutPresets = 3457
+
+export default defineConfig({
+  projects: [
+    {
+      name: 'presets',
+      testIgnore: /without-presets/,
+      use: { baseURL: `http://localhost:${port}` },
+    },
+    {
+      name: 'without-presets',
+      testMatch: /without-presets/,
+      use: { baseURL: `http://localhost:${portWithoutPresets}` },
+    },
+  ],
+  testDir: 'test',
+  // integrations detect automation in headless mode, and the runner's preinstalled Chrome skips a download
+  use: { channel: 'chrome' },
+  webServer: [
+    { command, env: { PORT: String(port) }, port },
+    {
+      command,
+      env: { NUXT_CSP_PRESETS_PRESETS: '[]', PORT: String(portWithoutPresets) },
+      port: portWithoutPresets,
+    },
+  ],
+})

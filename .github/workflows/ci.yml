@@ -1,0 +1,64 @@
+name: CI
+
+permissions: {}
+
+on:
+  pull_request:
+  push:
+    branches:
+      - alpha
+      - beta
+      - main
+      - renovate/**
+  schedule:
+    - cron: '0 6 * * 1' # notices when a provider starts to use sources its preset lacks
+
+jobs:
+  ci-optimization:
+    name: CI optimization
+    uses: dargmuesli/github-actions/.github/workflows/ci-optimization.yml@03564fa089f5e088bdc242f4151f80fabccfd3d4 # 5.12.0
+    permissions:
+      pull-requests: read
+  build:
+    name: Build
+    needs: ci-optimization
+    if: needs.ci-optimization.outputs.continue == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout git repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup package manager
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          cache: pnpm
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Build
+        run: pnpm run build && pnpm run build:playground
+
+      - name: Test
+        run: pnpm test
+  release_semantic:
+    needs: build
+    name: Release (semantic)
+    uses: dargmuesli/github-actions/.github/workflows/release-semantic.yml@03564fa089f5e088bdc242f4151f80fabccfd3d4 # 5.12.0
+    permissions:
+      contents: write
+      id-token: write
+    secrets:
+      GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
+    with:
+      INSTALL_NODE_DEPENDENCIES: true
+      GH_APP_ID: ${{ vars.GH_APP_ID }}
