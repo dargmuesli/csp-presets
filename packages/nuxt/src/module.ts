@@ -36,7 +36,7 @@ export default defineNuxtModule<ModuleOptions>({
   meta: {
     compatibility: { nuxt: '>=4.0.0' },
     configKey: 'cspPresets',
-    name: '@dargmuesli/csp-presets',
+    name: '@dargmuesli/nuxt-csp-presets',
   },
   defaults: {
     presets: {},

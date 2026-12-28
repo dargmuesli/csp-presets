@@ -3,3 +3,5 @@ allowBuilds:
   nuxt-skew-protection: false
   skills: false
   unrs-resolver: false
+packages:
+  - packages/*

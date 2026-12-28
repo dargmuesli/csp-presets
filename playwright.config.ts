@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test'
 
-const command = 'node playground/.output/server/index.mjs'
+const command = 'node packages/nuxt/playground/.output/server/index.mjs'
 const port = 3456
 const portWithoutPresets = 3457
 
@@ -17,7 +17,7 @@ export default defineConfig({
       use: { baseURL: `http://localhost:${portWithoutPresets}` },
     },
   ],
-  testDir: 'test',
+  testDir: 'packages',
   // integrations detect automation in headless mode, and the runner's preinstalled Chrome skips a download
   use: { channel: 'chrome' },
   webServer: [

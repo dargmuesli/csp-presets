@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import { applyCspPresets, cloudflare, sentry } from '../src/presets'
+import { applyCspPresets, cloudflare, sentry } from '../src'
 
 test('replaces none and removes duplicates', () => {
   expect(

@@ -1,6 +1,3 @@
-import { useRuntimeConfig } from '#imports'
-
-import type { CspPresetsRuntimeConfig } from '../../module'
 import {
   applyCspPresets,
   cloudflare,
@@ -9,7 +6,11 @@ import {
   sentry,
   skewProtection,
   turnstile,
-} from '../presets'
+} from '@dargmuesli/csp-presets'
+
+import { useRuntimeConfig } from '#imports'
+
+import type { CspPresetsRuntimeConfig } from '../../module'
 
 type RouteRules = Record<
   string,

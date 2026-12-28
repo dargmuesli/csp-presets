@@ -18,12 +18,17 @@
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "pnpm version ${nextRelease.version} --no-git-tag-version --no-git-checks",
-        "publishCmd": "pnpm publish --no-git-checks --tag ${nextRelease.channel || 'latest'}"
+        "prepareCmd": "pnpm --filter \"./packages/*\" exec pnpm version ${nextRelease.version} --no-git-tag-version --no-git-checks",
+        "publishCmd": "pnpm --filter \"./packages/*\" publish --no-git-checks --tag ${nextRelease.channel || 'latest'}"
       }
     ],
     "@semantic-release/github",
-    "@semantic-release/git"
+    [
+      "@semantic-release/git",
+      {
+        "assets": ["CHANGELOG.md", "packages/*/package.json"]
+      }
+    ]
   ],
   "tagFormat": "${version}"
 }

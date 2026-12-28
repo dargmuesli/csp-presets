@@ -8,7 +8,7 @@ export default createConfigForNuxt({
     typescript: true,
   },
   dirs: {
-    src: ['./playground'],
+    src: ['./packages/nuxt/playground'],
   },
 }).append(prettierRecommended, {
   rules: { 'prettier/prettier': ['error', { endOfLine: 'auto' }] },
