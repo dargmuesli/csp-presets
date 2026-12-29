@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import { applyCspPresets, cloudflare, sentry } from '../src'
+import { applyCspPresets, cloudflare, pwa, sentry } from '../src'
 
 test('replaces none and removes duplicates', () => {
   expect(
@@ -58,6 +58,9 @@ test('limits sources to the given site and project', () => {
   expect(cloudflare({ siteUrl: 'https://a.test' })['script-src']).toContain(
     'https://a.test/cdn-cgi/',
   )
+  expect(pwa({ siteUrl: 'https://a.test' })['worker-src']).toEqual([
+    'https://a.test/sw.js',
+  ])
   expect(sentry({ dsn: 'https://key@a.test/path/1' })).toEqual({
     'connect-src': ['https://a.test/path/api/1/envelope/'],
   })
