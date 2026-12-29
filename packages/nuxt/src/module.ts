@@ -82,6 +82,10 @@ export default defineNuxtModule<ModuleOptions>({
             hasNuxtModule(module, nuxt),
           ]),
         ) as Record<keyof typeof DETECTABLE, boolean>),
+        // it leaves out its own service worker next to this module's, and `nuxt` covers its connection
+        ...(hasNuxtModule('@vite-pwa/nuxt', nuxt) && {
+          nuxtSkewProtection: false,
+        }),
         ...options.presets,
       }
 
