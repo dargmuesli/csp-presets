@@ -17,15 +17,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
 
 jobs:
-  ci-optimization:
-    name: CI optimization
-    uses: dargmuesli/github-actions/.github/workflows/ci-optimization.yml@03564fa089f5e088bdc242f4151f80fabccfd3d4 # 5.12.0
-    permissions:
-      pull-requests: read
   build:
     name: Build
-    needs: ci-optimization
-    if: needs.ci-optimization.outputs.continue == 'true'
     runs-on: ubuntu-latest
     outputs:
       releases: ${{ steps.pack.outputs.releases }}
