@@ -21,7 +21,14 @@ export default defineConfig({
   // integrations detect automation in headless mode, and the runner's preinstalled Chrome skips a download
   use: { channel: 'chrome' },
   webServer: [
-    { command, env: { PORT: String(port) }, port },
+    {
+      command,
+      env: {
+        NUXT_PUBLIC_I18N_BASE_URL: `http://localhost:${port}`,
+        PORT: String(port),
+      },
+      port,
+    },
     {
       command,
       env: { NUXT_CSP_PRESETS_PRESETS: '[]', PORT: String(portWithoutPresets) },

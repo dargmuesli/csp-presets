@@ -38,5 +38,7 @@ export default defineNuxtConfig({
 `presets` turns each of them on or off regardless of that.
 
 `siteUrl` limits sources on the own site to the paths in use, instead of allowing all of `'self'`.
+In production it defaults to the `baseUrl` of `@nuxtjs/i18n`, unless locales have their own domains.
+Set it to `false` if the site is also reached under other addresses, such as previews, as the policy would block its scripts there.
 `sentry.dsn` is the DSN the browser reports to, and `sentry.replay` allows the worker that session replays need.
-Both can be set at runtime, as `NUXT_CSP_PRESETS_SITE_URL` and `NUXT_CSP_PRESETS_SENTRY_DSN`.
+The site URL and the DSN can be set at runtime, as `NUXT_CSP_PRESETS_SITE_URL` and `NUXT_CSP_PRESETS_SENTRY_DSN`.

@@ -82,3 +82,14 @@ test('scripts cloudflare injects are allowed', async ({ page }) => {
   )
   expect(violations).toEqual([])
 })
+
+test('own scripts are limited to the paths in use', async ({ page }) => {
+  const response = await page.goto('/')
+  const scriptSrc = response
+    ?.headers()
+    ['content-security-policy']?.match(/script-src ([^;]*)/)?.[1]
+    ?.split(' ')
+
+  expect(scriptSrc).toContain(new URL('/_nuxt/', page.url()).href)
+  expect(scriptSrc).not.toContain("'self'")
+})

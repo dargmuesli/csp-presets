@@ -2,6 +2,7 @@ export default defineNuxtConfig({
   modules: [
     '../src/module',
     'nuxt-security',
+    '@nuxtjs/i18n',
     '@nuxtjs/turnstile',
     '@sentry/nuxt/module',
     'nuxt-gtag',
@@ -13,6 +14,7 @@ export default defineNuxtConfig({
     sentry: { dsn: 'https://public@o0.ingest.de.sentry.io/1', replay: true },
   },
   gtag: { id: 'G-XXXXXXXXXX' },
+  i18n: { defaultLocale: 'en', locales: ['en'] },
   security: {
     headers: {
       // as strict as possible, so everything the integrations need has to come from the presets
