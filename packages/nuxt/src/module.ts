@@ -21,8 +21,12 @@ export interface ModuleOptions {
   presets: Partial<Record<PresetName, boolean>>
   /** The Sentry preset only applies when a DSN is set, here or as `NUXT_CSP_PRESETS_SENTRY_DSN`. */
   sentry: { dsn: string; replay: boolean }
-  /** Limits sources on the own site to the paths in use. Can be set as `NUXT_CSP_PRESETS_SITE_URL`. */
-  siteUrl: string
+  /**
+   * Limits sources on the own site to the paths in use. Can be set as `NUXT_CSP_PRESETS_SITE_URL`.
+   *
+   * Defaults to the `baseUrl` of `@nuxtjs/i18n` in production, `false` turns that off.
+   */
+  siteUrl: string | false
 }
 
 export interface CspPresetsRuntimeConfig extends Pick<
