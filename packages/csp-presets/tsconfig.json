@@ -7,6 +7,7 @@
     "rootDir": "src",
     "skipLibCheck": true,
     "strict": true,
+    // `lib` and `target` fit Node 22, the oldest version in `engines`, so raise them once support for it is dropped
     "target": "ES2023",
     "types": []
   },
