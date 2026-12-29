@@ -29,7 +29,7 @@
     "lint:js": "eslint --cache",
     "lint:ts": "pnpm -r run lint:ts",
     "prepare": "pnpm --filter @dargmuesli/csp-presets run build && pnpm --filter @dargmuesli/nuxt-csp-presets exec nuxt-module-build prepare && pnpm --filter @dargmuesli/nuxt-csp-presets exec nuxt prepare playground",
-    "release:pack": "nx release --skip-publish && node scripts/pack-release.js",
+    "release:pack": "node scripts/pack-release.js",
     "test": "playwright test"
   },
   "type": "module"

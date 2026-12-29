@@ -20,4 +20,5 @@ What Cloudflare injects into proxied pages is only simulated, so check a live si
 ## Releases
 
 Merging to `main` publishes the packages it changed with [Nx Release](https://nx.dev/features/manage-releases), using npm's trusted publishing.
+Merging to `beta` publishes prereleases under npm's `beta` tag, and merging `beta` into `main` then releases them as stable.
 Versions live in tags and changelogs in the GitHub releases, so the version in each `package.json` stays `0.0.0`.

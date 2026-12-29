@@ -1,4 +1,4 @@
-// Packs the packages `nx release` gave a new version, as versions are kept in git tags and not in the repository.
+// Versions packages with Nx and packs those with a new version, as versions are kept in git tags and not in the repository.
 import { execFileSync } from 'node:child_process'
 import {
   existsSync,
@@ -17,6 +17,35 @@ const run = (command, args, options) =>
     ...options,
   }).trim()
 
+// `beta` for prereleases
+const preid = process.env.RELEASE_PREID
+
+execFileSync(
+  'pnpm',
+  [
+    'exec',
+    'nx',
+    'release',
+    '--skip-publish',
+    ...(preid ? ['--preid', preid] : []),
+  ],
+  { stdio: 'inherit' },
+)
+
+const getReleasedVersion = (name) =>
+  run('git', [
+    '-c',
+    'versionsort.suffix=-', // sorts prereleases before their release
+    'tag',
+    '--list',
+    `${name}@*`,
+    '--merged=HEAD',
+    '--sort=-version:refname',
+  ])
+    .split('\n')
+    .map((tag) => tag.slice(name.length + 1))
+    .find((version) => preid || !version.includes('-'))
+
 const packages = readdirSync('packages').map((name) => {
   const directory = `packages/${name}`
   const manifest = JSON.parse(readFileSync(`${directory}/package.json`, 'utf8'))
@@ -26,14 +55,7 @@ const packages = readdirSync('packages').map((name) => {
   const isReleased = manifest.version !== committed.version
   const version = isReleased
     ? manifest.version
-    : run('git', [
-        'tag',
-        '--list',
-        `${manifest.name}@*`,
-        '--sort=-version:refname',
-      ])
-        .split('\n')[0]
-        .slice(manifest.name.length + 1)
+    : getReleasedVersion(manifest.name)
 
   return { directory, isReleased, name: manifest.name, version }
 })
@@ -66,6 +88,7 @@ const releases = packages
     const changelog = `${directory}/CHANGELOG.md`
 
     return {
+      channel: preid || 'latest',
       notes: existsSync(changelog) ? readFileSync(changelog, 'utf8') : '',
       tag: `${name}@${version}`,
       tarball,

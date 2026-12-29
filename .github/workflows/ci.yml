@@ -6,6 +6,7 @@ on:
   pull_request:
   push:
     branches:
+      - beta
       - main
       - renovate/**
   schedule:
@@ -21,8 +22,8 @@ jobs:
     name: Build
     runs-on: ubuntu-latest
     outputs:
+      has-release: ${{ steps.upload.outcome == 'success' }}
       node-version: ${{ steps.pack.outputs.node-version }}
-      releases: ${{ steps.pack.outputs.releases }}
     permissions:
       contents: read
     steps:
@@ -55,13 +56,16 @@ jobs:
 
       - name: Pack release
         id: pack
+        env:
+          RELEASE_PREID: ${{ (github.base_ref || github.ref_name) == 'beta' && 'beta' || '' }}
         run: |
           pnpm run release:pack
           echo "node-version=$(cat .nvmrc)" >> "$GITHUB_OUTPUT"
           echo "releases=$(jq length release/releases.json)" >> "$GITHUB_OUTPUT"
 
       - name: Upload release
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.pack.outputs.releases != '0'
+        id: upload
+        if: github.event_name == 'push' && contains(fromJSON('["beta", "main"]'), github.ref_name) && steps.pack.outputs.releases != '0'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           if-no-files-found: error
@@ -71,7 +75,7 @@ jobs:
   publish:
     name: Publish
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.build.outputs.releases != '0'
+    if: needs.build.outputs.has-release == 'true'
     runs-on: ubuntu-latest
     environment: npm
     permissions:
@@ -90,12 +94,12 @@ jobs:
 
       - name: Publish
         run: |
-          jq -r '.[] | [.tag, .tarball] | @tsv' releases.json | while IFS=$'\t' read -r tag tarball; do
+          jq -r '.[] | [.tag, .tarball, .channel] | @tsv' releases.json | while IFS=$'\t' read -r tag tarball channel; do
             # allows to run the job again after only some packages were published
             if [ -n "$(npm view "$tag" version 2> /dev/null < /dev/null)" ]; then
               echo "$tag is published already"
             else
-              npm publish "./$tarball" --access public --ignore-scripts < /dev/null # else it could swallow the list
+              npm publish "./$tarball" --access public --ignore-scripts --tag "$channel" < /dev/null # else it could swallow the list
             fi
           done
   github_release:
@@ -115,9 +119,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          jq -r '.[].tag' releases.json | while read -r tag; do
+          jq -r '.[] | [.tag, .channel] | @tsv' releases.json | while IFS=$'\t' read -r tag channel; do
             if ! gh release view "$tag" > /dev/null 2>&1; then
               jq -r --arg tag "$tag" '.[] | select(.tag == $tag).notes' releases.json |
-                gh release create "$tag" --notes-file - --target "$GITHUB_SHA" --title "$tag"
+                gh release create "$tag" --notes-file - --prerelease="$([ "$channel" = latest ] && echo false || echo true)" --target "$GITHUB_SHA" --title "$tag"
             fi
           done
