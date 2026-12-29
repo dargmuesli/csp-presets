@@ -2,9 +2,11 @@ import {
   applyCspPresets,
   cloudflare,
   cloudflareTurnstile,
+  firebaseCloudMessaging,
   googleAnalytics,
   nuxt,
   nuxtSkewProtection,
+  pwa,
   sentry,
 } from '@dargmuesli/csp-presets'
 
@@ -49,9 +51,11 @@ export default (nitroApp: {
   const available = {
     cloudflare: () => cloudflare({ siteUrl }),
     cloudflareTurnstile,
+    firebaseCloudMessaging,
     googleAnalytics,
     nuxt: () => nuxt({ siteUrl }),
     nuxtSkewProtection,
+    pwa: () => pwa({ siteUrl }),
     sentry: () => (config.sentry.dsn ? sentry(config.sentry) : {}),
   }
   const presets = config.presets.map((preset) => available[preset]())

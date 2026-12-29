@@ -5,16 +5,30 @@ import {
   hasNuxtModule,
   useLogger,
 } from '@nuxt/kit'
+import type { Nuxt } from '@nuxt/schema'
 
 /** Integrations that are detected by the module they are installed with. */
 const DETECTABLE = {
   cloudflareTurnstile: '@nuxtjs/turnstile',
-  googleAnalytics: 'nuxt-gtag',
   nuxtSkewProtection: 'nuxt-skew-protection',
+  pwa: '@vite-pwa/nuxt',
   sentry: '@sentry/nuxt/module',
 } as const
 
-export type PresetName = 'cloudflare' | 'nuxt' | keyof typeof DETECTABLE
+export type PresetName =
+  | 'cloudflare'
+  | 'firebaseCloudMessaging'
+  | 'googleAnalytics'
+  | 'nuxt'
+  | keyof typeof DETECTABLE
+
+/** Google Analytics is loaded by a module of its own or as one of the scripts of `@nuxt/scripts`. */
+const hasGoogleAnalytics = (nuxt: Nuxt) =>
+  hasNuxtModule('nuxt-gtag', nuxt) ||
+  (hasNuxtModule('@nuxt/scripts', nuxt) &&
+    !!(
+      nuxt.options as { scripts?: { registry?: { googleAnalytics?: unknown } } }
+    ).scripts?.registry?.googleAnalytics)
 
 export interface ModuleOptions {
   /** Turns presets on or off, regardless of which modules are installed. */
@@ -59,6 +73,8 @@ export default defineNuxtModule<ModuleOptions>({
 
       const isEnabled: Record<PresetName, boolean> = {
         cloudflare: false, // a proxy in front of the site cannot be detected
+        firebaseCloudMessaging: false, // the SDK is no Nuxt module
+        googleAnalytics: hasGoogleAnalytics(nuxt),
         nuxt: true,
         ...(Object.fromEntries(
           Object.entries(DETECTABLE).map(([preset, module]) => [

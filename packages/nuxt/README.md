@@ -26,14 +26,16 @@ export default defineNuxtConfig({
 })
 ```
 
-| Preset                | Applied when                                                  |
-| --------------------- | ------------------------------------------------------------- |
-| `cloudflare`          | turned on, as a proxy in front of the site cannot be detected |
-| `cloudflareTurnstile` | `@nuxtjs/turnstile` is installed                              |
-| `googleAnalytics`     | `nuxt-gtag` is installed                                      |
-| `nuxt`                | always                                                        |
-| `nuxtSkewProtection`  | `nuxt-skew-protection` is installed                           |
-| `sentry`              | `@sentry/nuxt` is installed and a DSN is set                  |
+| Preset                   | Applied when                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------- |
+| `cloudflare`             | turned on, as a proxy in front of the site cannot be detected                         |
+| `cloudflareTurnstile`    | `@nuxtjs/turnstile` is installed                                                      |
+| `firebaseCloudMessaging` | turned on, as the SDK is no Nuxt module                                               |
+| `googleAnalytics`        | `nuxt-gtag` is installed, or `@nuxt/scripts` with `googleAnalytics` in its `registry` |
+| `nuxt`                   | always                                                                                |
+| `nuxtSkewProtection`     | `nuxt-skew-protection` is installed                                                   |
+| `pwa`                    | `@vite-pwa/nuxt` is installed                                                         |
+| `sentry`                 | `@sentry/nuxt` is installed and a DSN is set                                          |
 
 `presets` turns each of them on or off regardless of that.
 

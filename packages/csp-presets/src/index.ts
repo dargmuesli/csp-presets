@@ -121,6 +121,18 @@ export const cloudflare = ({
 })
 
 /**
+ * Firebase Cloud Messaging for the web, which registers the browser for push notifications.
+ *
+ * @see https://firebase.google.com/docs/cloud-messaging/network-configuration
+ */
+export const firebaseCloudMessaging = (): CspPreset => ({
+  'connect-src': [
+    'https://fcmregistrations.googleapis.com',
+    'https://firebaseinstallations.googleapis.com',
+  ],
+})
+
+/**
  * Google Analytics 4 without the features linked to Google Ads.
  *
  * @see https://developers.google.com/tag-platform/security/guides/csp#google_analytics_4_google_analytics
@@ -146,6 +158,19 @@ export const googleAnalytics = (): CspPreset => ({
 export const nuxt = ({ siteUrl }: { siteUrl?: string } = {}): CspPreset => ({
   'connect-src': ["'self'"],
   'script-src': ["'nonce-{{nonce}}'", getSiteSource('/_nuxt/', siteUrl)],
+})
+
+/**
+ * The manifest and service worker of a progressive web app, by default as `@vite-pwa/nuxt` generates them.
+ *
+ * @see https://vite-pwa-org.netlify.app/frameworks/nuxt
+ */
+export const pwa = ({
+  filename = 'sw.js',
+  siteUrl,
+}: { filename?: string; siteUrl?: string } = {}): CspPreset => ({
+  'manifest-src': ["'self'"],
+  'worker-src': [getSiteSource(`/${filename}`, siteUrl)],
 })
 
 /**
