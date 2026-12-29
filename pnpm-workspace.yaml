@@ -1,6 +1,7 @@
 allowBuilds:
   esbuild: false
   nuxt-skew-protection: false
+  nx: false
   skills: false
   unrs-resolver: false
 packages:

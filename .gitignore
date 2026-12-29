@@ -149,3 +149,9 @@ test-results
 
 # Nuxt
 .output
+
+# Nx
+.nx
+
+# Release
+/release

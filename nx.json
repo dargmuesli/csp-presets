@@ -1,0 +1,41 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "analytics": false,
+  "neverConnectToCloud": true,
+  "release": {
+    "changelog": {
+      "automaticFromRef": true,
+      "projectChangelogs": {
+        "createRelease": false,
+        "renderOptions": {
+          "applyUsernameToAuthors": false,
+          "authors": false
+        }
+      },
+      "workspaceChangelog": false
+    },
+    "conventionalCommits": {
+      "useCommitScope": false
+    },
+    "git": {
+      "commit": false,
+      "push": false,
+      "tag": false
+    },
+    "projects": ["packages/*"],
+    "projectsRelationship": "independent",
+    "releaseTag": {
+      "pattern": "{projectName}@{version}"
+    },
+    "version": {
+      "adjustSemverBumpsForZeroMajorVersion": false,
+      "currentVersionResolver": "git-tag",
+      "fallbackCurrentVersionResolver": "disk",
+      "preserveLocalDependencyProtocols": false,
+      "specifierSource": "conventional-commits",
+      "versionActionsOptions": {
+        "skipLockFileUpdate": true
+      }
+    }
+  }
+}
