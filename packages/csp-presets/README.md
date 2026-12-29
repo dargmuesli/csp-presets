@@ -12,12 +12,16 @@ pnpm add @dargmuesli/csp-presets
 The presets are plain functions without dependencies.
 
 ```ts
-import { applyCspPresets, sentry, turnstile } from '@dargmuesli/csp-presets'
+import {
+  applyCspPresets,
+  sentry,
+  cloudflareTurnstile,
+} from '@dargmuesli/csp-presets'
 
 const policy = applyCspPresets(
   { 'default-src': ["'self'"] },
   sentry({ dsn: 'https://key@o0.ingest.de.sentry.io/1' }),
-  turnstile(),
+  cloudflareTurnstile(),
 )
 ```
 

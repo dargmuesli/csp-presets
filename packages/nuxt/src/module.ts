@@ -8,10 +8,10 @@ import {
 
 /** Integrations that are detected by the module they are installed with. */
 const DETECTABLE = {
+  cloudflareTurnstile: '@nuxtjs/turnstile',
   googleAnalytics: 'nuxt-gtag',
+  nuxtSkewProtection: 'nuxt-skew-protection',
   sentry: '@sentry/nuxt/module',
-  skewProtection: 'nuxt-skew-protection',
-  turnstile: '@nuxtjs/turnstile',
 } as const
 
 export type PresetName = 'cloudflare' | 'nuxt' | keyof typeof DETECTABLE

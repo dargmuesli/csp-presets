@@ -26,14 +26,14 @@ export default defineNuxtConfig({
 })
 ```
 
-| Preset            | Applied when                                                  |
-| ----------------- | ------------------------------------------------------------- |
-| `cloudflare`      | turned on, as a proxy in front of the site cannot be detected |
-| `googleAnalytics` | `nuxt-gtag` is installed                                      |
-| `nuxt`            | always                                                        |
-| `sentry`          | `@sentry/nuxt` is installed and a DSN is set                  |
-| `skewProtection`  | `nuxt-skew-protection` is installed                           |
-| `turnstile`       | `@nuxtjs/turnstile` is installed                              |
+| Preset                | Applied when                                                  |
+| --------------------- | ------------------------------------------------------------- |
+| `cloudflare`          | turned on, as a proxy in front of the site cannot be detected |
+| `cloudflareTurnstile` | `@nuxtjs/turnstile` is installed                              |
+| `googleAnalytics`     | `nuxt-gtag` is installed                                      |
+| `nuxt`                | always                                                        |
+| `nuxtSkewProtection`  | `nuxt-skew-protection` is installed                           |
+| `sentry`              | `@sentry/nuxt` is installed and a DSN is set                  |
 
 `presets` turns each of them on or off regardless of that.
 

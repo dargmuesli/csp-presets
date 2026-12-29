@@ -177,7 +177,7 @@ export const sentry = ({
  *
  * @see https://nuxtseo.com/docs/skew-protection
  */
-export const skewProtection = (): CspPreset => ({
+export const nuxtSkewProtection = (): CspPreset => ({
   'connect-src': ["'self'"],
   'worker-src': ["'self'"],
 })
@@ -185,7 +185,7 @@ export const skewProtection = (): CspPreset => ({
 /**
  * @see https://developers.cloudflare.com/turnstile/reference/content-security-policy/
  */
-export const turnstile = (): CspPreset => ({
+export const cloudflareTurnstile = (): CspPreset => ({
   'frame-src': ['https://challenges.cloudflare.com'],
   'script-src': ['https://challenges.cloudflare.com'],
 })
