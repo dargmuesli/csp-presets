@@ -21,6 +21,7 @@ jobs:
     name: Build
     runs-on: ubuntu-latest
     outputs:
+      node-version: ${{ steps.pack.outputs.node-version }}
       releases: ${{ steps.pack.outputs.releases }}
     permissions:
       contents: read
@@ -56,6 +57,7 @@ jobs:
         id: pack
         run: |
           pnpm run release:pack
+          echo "node-version=$(cat .nvmrc)" >> "$GITHUB_OUTPUT"
           echo "releases=$(jq length release/releases.json)" >> "$GITHUB_OUTPUT"
 
       - name: Upload release
@@ -83,7 +85,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26
+          node-version: ${{ needs.build.outputs.node-version }}
           registry-url: https://registry.npmjs.org
 
       - name: Publish
