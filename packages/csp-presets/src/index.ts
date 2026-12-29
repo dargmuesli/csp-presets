@@ -161,6 +161,27 @@ export const nuxt = ({ siteUrl }: { siteUrl?: string } = {}): CspPreset => ({
 })
 
 /**
+ * The database `@nuxt/content` runs in the browser to answer queries after the first page load.
+ *
+ * @see https://content.nuxt.com/docs/advanced/database
+ */
+export const nuxtContent = (): CspPreset => ({
+  'connect-src': ["'self'"],
+  'script-src': ["'wasm-unsafe-eval'"],
+})
+
+/**
+ * The panels and icons of Nuxt DevTools, which only exist in development.
+ *
+ * @see https://devtools.nuxt.com
+ */
+export const nuxtDevtools = (): CspPreset => ({
+  'connect-src': ["'self'", 'https://api.iconify.design/'],
+  'frame-src': ["'self'"],
+  'img-src': ["'self'", 'data:'],
+})
+
+/**
  * The manifest and service worker of a progressive web app, by default as `@vite-pwa/nuxt` generates them.
  *
  * @see https://vite-pwa-org.netlify.app/frameworks/nuxt
