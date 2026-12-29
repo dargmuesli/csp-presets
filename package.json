@@ -28,7 +28,7 @@
     "lint": "pnpm run lint:js && pnpm run lint:ts",
     "lint:js": "eslint --cache",
     "lint:ts": "pnpm -r run lint:ts",
-    "prepare": "pnpm --filter @dargmuesli/csp-presets run build && pnpm --filter @dargmuesli/nuxt-csp-presets exec nuxt-module-build prepare && pnpm --filter @dargmuesli/nuxt-csp-presets exec nuxt prepare playground",
+    "prepare": "pnpm --filter @dargmuesli/csp-presets run build && pnpm --filter @dargmuesli/nuxt-csp-presets exec nuxt-module-build prepare && pnpm --filter @dargmuesli/nuxt-csp-presets exec nuxt prepare playground && pnpm --filter @dargmuesli/nuxt-csp-presets exec nuxt prepare playground-development",
     "release:pack": "node scripts/pack-release.js",
     "test": "playwright test"
   },

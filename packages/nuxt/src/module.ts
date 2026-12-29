@@ -10,6 +10,7 @@ import type { Nuxt } from '@nuxt/schema'
 /** Integrations that are detected by the module they are installed with. */
 const DETECTABLE = {
   cloudflareTurnstile: '@nuxtjs/turnstile',
+  nuxtContent: '@nuxt/content',
   nuxtSkewProtection: 'nuxt-skew-protection',
   pwa: '@vite-pwa/nuxt',
   sentry: '@sentry/nuxt/module',
@@ -20,6 +21,7 @@ export type PresetName =
   | 'firebaseCloudMessaging'
   | 'googleAnalytics'
   | 'nuxt'
+  | 'nuxtDevtools'
   | keyof typeof DETECTABLE
 
 /** Google Analytics is loaded by a module of its own or as one of the scripts of `@nuxt/scripts`. */
@@ -76,6 +78,7 @@ export default defineNuxtModule<ModuleOptions>({
         firebaseCloudMessaging: false, // the SDK is no Nuxt module
         googleAnalytics: hasGoogleAnalytics(nuxt),
         nuxt: true,
+        nuxtDevtools: nuxt.options.dev && hasNuxtModule('@nuxt/devtools', nuxt),
         ...(Object.fromEntries(
           Object.entries(DETECTABLE).map(([preset, module]) => [
             preset,

@@ -33,6 +33,8 @@ export default defineNuxtConfig({
 | `firebaseCloudMessaging` | turned on, as the SDK is no Nuxt module                                                                    |
 | `googleAnalytics`        | `nuxt-gtag` is installed, or `@nuxt/scripts` with `googleAnalytics` in its `registry`                      |
 | `nuxt`                   | always                                                                                                     |
+| `nuxtContent`            | `@nuxt/content` is installed                                                                               |
+| `nuxtDevtools`           | `@nuxt/devtools` is installed, in development only                                                         |
 | `nuxtSkewProtection`     | `nuxt-skew-protection` is installed without `@vite-pwa/nuxt`, next to which it registers no service worker |
 | `pwa`                    | `@vite-pwa/nuxt` is installed                                                                              |
 | `sentry`                 | `@sentry/nuxt` is installed and a DSN is set                                                               |
