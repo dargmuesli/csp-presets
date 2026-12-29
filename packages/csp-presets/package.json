@@ -1,0 +1,44 @@
+{
+  "author": "Jonas Thelemann",
+  "description": "Content security policy presets for common integrations.",
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "funding": {
+    "url": "https://github.com/sponsors/dargmuesli"
+  },
+  "keywords": [
+    "content-security-policy",
+    "csp",
+    "security"
+  ],
+  "license": "MIT",
+  "name": "@dargmuesli/csp-presets",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dargmuesli/csp-presets.git",
+    "directory": "packages/csp-presets"
+  },
+  "scripts": {
+    "build": "tsc",
+    "lint:ts": "tsc --noEmit",
+    "prepack": "pnpm build"
+  },
+  "type": "module",
+  "version": "0.0.0"
+}

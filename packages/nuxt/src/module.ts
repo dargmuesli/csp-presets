@@ -1,0 +1,80 @@
+import {
+  addServerPlugin,
+  createResolver,
+  defineNuxtModule,
+  hasNuxtModule,
+  useLogger,
+} from '@nuxt/kit'
+
+/** Integrations that are detected by the module they are installed with. */
+const DETECTABLE = {
+  cloudflareTurnstile: '@nuxtjs/turnstile',
+  googleAnalytics: 'nuxt-gtag',
+  nuxtSkewProtection: 'nuxt-skew-protection',
+  sentry: '@sentry/nuxt/module',
+} as const
+
+export type PresetName = 'cloudflare' | 'nuxt' | keyof typeof DETECTABLE
+
+export interface ModuleOptions {
+  /** Turns presets on or off, regardless of which modules are installed. */
+  presets: Partial<Record<PresetName, boolean>>
+  /** The Sentry preset only applies when a DSN is set, here or as `NUXT_CSP_PRESETS_SENTRY_DSN`. */
+  sentry: { dsn: string; replay: boolean }
+  /** Limits sources on the own site to the paths in use. Can be set as `NUXT_CSP_PRESETS_SITE_URL`. */
+  siteUrl: string
+}
+
+export interface CspPresetsRuntimeConfig extends Pick<
+  ModuleOptions,
+  'sentry' | 'siteUrl'
+> {
+  presets: PresetName[]
+}
+
+export default defineNuxtModule<ModuleOptions>({
+  meta: {
+    compatibility: { nuxt: '>=4.0.0' },
+    configKey: 'cspPresets',
+    name: '@dargmuesli/nuxt-csp-presets',
+  },
+  defaults: {
+    presets: {},
+    sentry: { dsn: '', replay: false },
+    siteUrl: '',
+  },
+  setup(options, nuxt) {
+    // modules can be listed in any order and install others, so look only once all are set up
+    nuxt.hook('modules:done', () => {
+      if (!hasNuxtModule('nuxt-security', nuxt)) {
+        useLogger('csp-presets').warn(
+          'No presets are applied, as `nuxt-security` is not installed.',
+        )
+        return
+      }
+
+      const isEnabled: Record<PresetName, boolean> = {
+        cloudflare: false, // a proxy in front of the site cannot be detected
+        nuxt: true,
+        ...(Object.fromEntries(
+          Object.entries(DETECTABLE).map(([preset, module]) => [
+            preset,
+            hasNuxtModule(module, nuxt),
+          ]),
+        ) as Record<keyof typeof DETECTABLE, boolean>),
+        ...options.presets,
+      }
+
+      nuxt.options.runtimeConfig.cspPresets = {
+        presets: (Object.keys(isEnabled) as PresetName[]).filter(
+          (preset) => isEnabled[preset],
+        ),
+        sentry: options.sentry,
+        siteUrl: options.siteUrl,
+      } satisfies CspPresetsRuntimeConfig
+      addServerPlugin(
+        createResolver(import.meta.url).resolve('./runtime/server/plugin'),
+      )
+    })
+  },
+})

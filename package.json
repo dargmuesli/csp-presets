@@ -1,0 +1,36 @@
+{
+  "author": "Jonas Thelemann",
+  "devDependencies": {
+    "@nuxt/eslint-config": "1.17.0",
+    "@nx/js": "24.2.1",
+    "@playwright/test": "1.66.1",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-prettier": "5.5.7",
+    "nx": "24.2.1",
+    "prettier": "3.10.3"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.30.1"
+    }
+  },
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
+  "license": "MIT",
+  "name": "csp-presets",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r run build",
+    "build:playground": "pnpm -r run build:playground",
+    "lint": "pnpm run lint:js && pnpm run lint:ts",
+    "lint:js": "eslint --cache",
+    "lint:ts": "pnpm -r run lint:ts",
+    "prepare": "pnpm --filter @dargmuesli/csp-presets run build && pnpm --filter @dargmuesli/nuxt-csp-presets exec nuxt-module-build prepare && pnpm --filter @dargmuesli/nuxt-csp-presets exec nuxt prepare playground",
+    "release:pack": "node scripts/pack-release.js",
+    "test": "playwright test"
+  },
+  "type": "module"
+}
