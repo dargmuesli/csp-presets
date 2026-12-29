@@ -1,16 +1,12 @@
 {
   "author": "Jonas Thelemann",
   "devDependencies": {
-    "@commitlint/cli": "21.3.0",
-    "@commitlint/config-conventional": "21.3.0",
     "@nuxt/eslint-config": "1.17.0",
     "@nx/js": "24.2.1",
     "@playwright/test": "1.66.1",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-prettier": "5.5.7",
-    "husky": "9.1.7",
-    "lint-staged": "17.7.0",
     "nx": "24.2.1",
     "prettier": "3.10.3"
   },
@@ -32,7 +28,7 @@
     "lint": "pnpm run lint:js && pnpm run lint:ts",
     "lint:js": "eslint --cache",
     "lint:ts": "pnpm -r run lint:ts",
-    "prepare": "husky && pnpm --filter @dargmuesli/csp-presets run build && pnpm --filter @dargmuesli/nuxt-csp-presets exec nuxt-module-build prepare && pnpm --filter @dargmuesli/nuxt-csp-presets exec nuxt prepare playground",
+    "prepare": "pnpm --filter @dargmuesli/csp-presets run build && pnpm --filter @dargmuesli/nuxt-csp-presets exec nuxt-module-build prepare && pnpm --filter @dargmuesli/nuxt-csp-presets exec nuxt prepare playground",
     "release:pack": "nx release --skip-publish && node scripts/pack-release.js",
     "test": "playwright test"
   },
