@@ -10,6 +10,4 @@ export default createConfigForNuxt({
   dirs: {
     src: ['./packages/nuxt/playground'],
   },
-}).append(prettierRecommended, {
-  rules: { 'prettier/prettier': ['error', { endOfLine: 'auto' }] },
-})
+}).append(prettierRecommended)
